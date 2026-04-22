@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Student Records Viewer</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="container">
+      <h1>Student Records Viewer</h1>
+
+      <div class="form-section">
+        <h2 id="formTitle">Add Student</h2>
+        <form id="studentForm">
+          <input type="hidden" id="studentId" />
+
+          <input type="text" id="name" placeholder="Name" required />
+          <input type="text" id="course" placeholder="Course" required />
+          <input
+            type="number"
+            id="yearLevel"
+            placeholder="Year Level"
+            required
+          />
+          <input type="text" id="status" placeholder="Status" required />
+          <input
+            type="number"
+            step="0.01"
+            id="gwa"
+            placeholder="GWA"
+            required
+          />
+
+          <button type="submit" id="submitBtn">Add Student</button>
+          <button
+            type="button"
+            id="cancelEditBtn"
+            onclick="cancelEdit()"
+            style="display: none"
+          >
+            Cancel Edit
+          </button>
+        </form>
+      </div>
+
+      <div class="search-section">
+        <h2>Search Student</h2>
+        <input type="text" id="searchInput" placeholder="Enter name" />
+        <button onclick="searchStudent()">Search</button>
+        <button onclick="loadStudents()">Show All</button>
+      </div>
+
+      <div class="students-section">
+        <h2>Student List</h2>
+        <div id="studentList"></div>
+      </div>
+    </div>
+
+    <script src="script.js"></script>
+  </body>
+</html>
